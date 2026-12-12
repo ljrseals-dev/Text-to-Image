@@ -5,99 +5,420 @@
   "description": "Canonical evidence interchange record shared by Text-to-Image, Aetherion Studio, and Brute Genius. Candidate claims are distinct from measured benchmark evidence.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "record_id", "status", "model", "task", "artifact", "runtime", "hardware", "provenance"],
+  "required": [
+    "schema_version",
+    "record_id",
+    "status",
+    "model",
+    "task",
+    "artifact",
+    "runtime",
+    "hardware",
+    "provenance"
+  ],
   "properties": {
-    "schema_version": {"const": 1},
-    "record_id": {"type": "string", "minLength": 8},
-    "status": {"enum": ["catalog_verified", "benchmarked"]},
+    "schema_version": {
+      "const": 1
+    },
+    "record_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "status": {
+      "enum": [
+        "catalog_verified",
+        "benchmarked"
+      ]
+    },
     "model": {
-      "type": "object", "additionalProperties": false,
-      "required": ["id", "source_url", "license"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "source_url",
+        "license"
+      ],
       "properties": {
-        "id": {"type": "string", "minLength": 1},
-        "source_url": {"type": "string", "format": "uri"},
-        "revision": {"type": ["string", "null"]},
-        "license": {"type": "string", "minLength": 1},
-        "license_acknowledged": {"type": "boolean", "default": false}
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "revision": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "license": {
+          "type": "string",
+          "minLength": 1
+        },
+        "license_acknowledged": {
+          "type": "boolean",
+          "default": false
+        }
       }
     },
-    "task": {"type": "string", "minLength": 1},
+    "task": {
+      "type": "string",
+      "minLength": 1
+    },
     "artifact": {
-      "type": "object", "additionalProperties": false,
-      "required": ["quantization", "files"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "quantization",
+        "files"
+      ],
       "properties": {
-        "quantization": {"type": "string", "minLength": 1},
-        "files": {"type": "array", "minItems": 1, "items": {
-          "type": "object", "additionalProperties": false,
-          "required": ["role", "sha256"],
-          "properties": {
-            "role": {"type": "string", "minLength": 1},
-            "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
-            "source_url": {"type": ["string", "null"], "format": "uri"}
+        "quantization": {
+          "type": "string",
+          "minLength": 1
+        },
+        "files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "role",
+              "sha256"
+            ],
+            "properties": {
+              "role": {
+                "type": "string",
+                "minLength": 1
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-fA-F0-9]{64}$"
+              },
+              "source_url": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "format": "uri"
+              }
+            }
           }
-        }}
+        }
       }
     },
     "runtime": {
-      "type": "object", "additionalProperties": false,
-      "required": ["name", "version"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version"
+      ],
       "properties": {
-        "name": {"type": "string", "minLength": 1},
-        "version": {"type": "string", "minLength": 1},
-        "workflow_sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"}
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        }
       }
     },
     "hardware": {
-      "type": "object", "additionalProperties": false,
-      "required": ["tier", "cpu", "ram_gb"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tier",
+        "cpu",
+        "ram_gb"
+      ],
       "properties": {
-        "tier": {"type": "string", "minLength": 1},
-        "cpu": {"type": "string", "minLength": 1},
-        "ram_gb": {"type": "number", "exclusiveMinimum": 0},
-        "gpu": {"type": ["string", "null"]},
-        "vram_gb": {"type": ["number", "null"], "minimum": 0},
-        "os": {"type": "string"}
+        "tier": {
+          "type": "string",
+          "minLength": 1
+        },
+        "cpu": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ram_gb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "gpu": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "vram_gb": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "os": {
+          "type": "string"
+        }
       }
     },
     "provenance": {
-      "type": "object", "additionalProperties": false,
-      "required": ["created_utc", "source_commit", "measurement_kind"],
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "created_utc",
+        "source_commit",
+        "measurement_kind"
+      ],
       "properties": {
-        "created_utc": {"type": "string", "format": "date-time"},
-        "source_commit": {"type": "string", "pattern": "^[a-fA-F0-9]{7,40}$"},
-        "measurement_kind": {"enum": ["measured", "estimated", "simulated"]},
-        "benchmark_run_id": {"type": ["string", "null"]},
-        "prompt_set_sha256": {"type": ["string", "null"], "pattern": "^[a-fA-F0-9]{64}$"},
-        "seed_set": {"type": "array", "items": {"type": "integer"}},
-        "notes": {"type": "string"}
+        "created_utc": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "source_commit": {
+          "type": "string",
+          "pattern": "^[a-fA-F0-9]{7,40}$"
+        },
+        "measurement_kind": {
+          "enum": [
+            "measured",
+            "estimated",
+            "simulated"
+          ]
+        },
+        "benchmark_run_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prompt_set_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "seed_set": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     },
     "metrics": {
       "type": "object",
       "properties": {
-        "latency_ms_median": {"type": "number", "exclusiveMinimum": 0},
-        "latency_ms_p95": {"type": "number", "exclusiveMinimum": 0},
-        "peak_ram_gb": {"type": "number", "exclusiveMinimum": 0},
-        "peak_vram_gb": {"type": "number", "minimum": 0},
-        "ocr_cer": {"type": "number", "minimum": 0, "maximum": 1},
-        "clip_score": {"type": "number"},
-        "lpips_unedited_region": {"type": "number", "minimum": 0},
-        "mask_iou": {"type": "number", "minimum": 0, "maximum": 1},
-        "samples": {"type": "integer", "minimum": 1}
+        "latency_ms_median": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "latency_ms_p95": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "peak_ram_gb": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "peak_vram_gb": {
+          "type": "number",
+          "minimum": 0
+        },
+        "ocr_cer": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clip_score": {
+          "type": "number"
+        },
+        "lpips_unedited_region": {
+          "type": "number",
+          "minimum": 0
+        },
+        "mask_iou": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        }
       },
-      "additionalProperties": {"type": ["number", "integer", "string", "boolean"]}
+      "additionalProperties": {
+        "type": [
+          "number",
+          "integer",
+          "string",
+          "boolean"
+        ]
+      }
     },
-    "outputs": {"type": "array", "items": {"type": "string"}},
-    "limitations": {"type": "array", "items": {"type": "string"}}
-  },
-  "allOf": [{
-    "if": {"properties": {"status": {"const": "benchmarked"}}},
-    "then": {
-      "required": ["metrics"],
+    "outputs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "mathematical_verification": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Independent provenance for mathematical or combinatorial verification. This is not empirical image-generation benchmark evidence.",
+      "required": [
+        "status",
+        "verifier",
+        "scope",
+        "assertion_basis"
+      ],
       "properties": {
-        "provenance": {"properties": {"measurement_kind": {"const": "measured"}, "benchmark_run_id": {"type": "string", "minLength": 1}}},
-        "metrics": {"required": ["samples"]}
+        "status": {
+          "enum": [
+            "owner_attested",
+            "reproducible"
+          ]
+        },
+        "verifier": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "repository_url",
+            "role"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "repository_url": {
+              "type": "string",
+              "format": "uri"
+            },
+            "role": {
+              "type": "string",
+              "minLength": 1
+            },
+            "version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "commit_sha": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "pattern": "^[a-fA-F0-9]{7,40}$"
+            }
+          }
+        },
+        "scope": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "assertion_basis": {
+          "enum": [
+            "equations_and_derivations",
+            "calculations_and_constraints",
+            "objective_functions",
+            "exhaustive_discrete_search",
+            "mixed"
+          ]
+        },
+        "recorded_utc": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "run_reference": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "input_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "result_sha256": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-fA-F0-9]{64}$"
+        },
+        "notes": {
+          "type": "string"
+        }
       }
     }
-  }]
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "benchmarked"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "metrics"
+        ],
+        "properties": {
+          "provenance": {
+            "properties": {
+              "measurement_kind": {
+                "const": "measured"
+              },
+              "benchmark_run_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            }
+          },
+          "metrics": {
+            "required": [
+              "samples"
+            ]
+          }
+        }
+      }
+    }
+  ]
 }
