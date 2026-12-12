@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2560" width="1600" height="2560">
+  <title>Text-to-Image on the Home CPU — Cover</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1020"/>
+      <stop offset="1" stop-color="#141b34"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe066"/>
+      <stop offset="1" stop-color="#f5b700"/>
+    </linearGradient>
+    <pattern id="grid" width="80" height="80" patternUnits="userSpaceOnUse">
+      <path d="M80 0H0V80" fill="none" stroke="#2a3563" stroke-width="2"/>
+    </pattern>
+  </defs>
+  <rect width="1600" height="2560" fill="url(#bg)"/>
+  <rect x="120" y="640" width="1360" height="960" fill="url(#grid)" opacity="0.8"/>
+  <!-- denoising patch field: noisy to resolved, left to right -->
+  <g fill="#f5b700">
+    <rect x="120" y="640" width="80" height="80" opacity=".10"/><rect x="280" y="720" width="80" height="80" opacity=".12"/>
+    <rect x="200" y="880" width="80" height="80" opacity=".08"/><rect x="360" y="1040" width="80" height="80" opacity=".14"/>
+    <rect x="120" y="1200" width="80" height="80" opacity=".09"/><rect x="280" y="1360" width="80" height="80" opacity=".12"/>
+    <rect x="520" y="800" width="80" height="80" opacity=".22"/><rect x="600" y="960" width="80" height="80" opacity=".25"/>
+    <rect x="520" y="1120" width="80" height="80" opacity=".2"/><rect x="680" y="1280" width="80" height="80" opacity=".28"/>
+    <rect x="760" y="720" width="80" height="80" opacity=".4"/><rect x="840" y="880" width="80" height="80" opacity=".45"/>
+    <rect x="760" y="1040" width="80" height="80" opacity=".4"/><rect x="920" y="1200" width="80" height="80" opacity=".5"/>
+    <rect x="1000" y="800" width="80" height="80" opacity=".65"/><rect x="1080" y="960" width="80" height="80" opacity=".7"/>
+    <rect x="1000" y="1120" width="80" height="80" opacity=".68"/><rect x="1160" y="1280" width="80" height="80" opacity=".75"/>
+    <rect x="1240" y="720" width="80" height="80" opacity=".9"/><rect x="1320" y="880" width="80" height="80" opacity=".95"/>
+    <rect x="1240" y="1040" width="80" height="80" opacity=".92"/><rect x="1400" y="1200" width="80" height="80" opacity=".98"/>
+  </g>
+  <!-- CPU die glyph -->
+  <g transform="translate(800 1120)" fill="none" stroke="url(#gold)" stroke-width="10" stroke-linecap="round">
+    <rect x="-150" y="-150" width="300" height="300" rx="28" fill="#0b1020"/>
+    <rect x="-80" y="-80" width="160" height="160" rx="14"/>
+    <path d="M-60 -150v-60M0 -150v-60M60 -150v-60M-60 150v60M0 150v60M60 150v60M-150 -60h-60M-150 0h-60M-150 60h-60M150 -60h60M150 0h60M150 60h60"/>
+    <path d="M-30 20l25-40 20 25 25-35" stroke-width="9"/>
+  </g>
+  <g font-family="Georgia, 'Times New Roman', serif" text-anchor="middle">
+    <text x="800" y="230" font-size="46" letter-spacing="14" fill="#9fb0e8" font-family="Helvetica, Arial, sans-serif">A SYSTEMATIC ENGINEERING GUIDE</text>
+    <text x="800" y="400" font-size="170" font-weight="700" fill="#fff6d6">Text-to-Image</text>
+    <text x="800" y="560" font-size="170" font-weight="700" fill="url(#gold)">on the Home CPU</text>
+    <text x="800" y="1780" font-size="64" font-style="italic" fill="#e8ecff">Building a Nano Banana-Class Model</text>
+    <text x="800" y="1860" font-size="64" font-style="italic" fill="#e8ecff">with the Boy Scouts Harness</text>
+    <line x1="500" y1="1940" x2="1100" y2="1940" stroke="#f5b700" stroke-width="4"/>
+    <text x="800" y="2020" font-size="40" fill="#9fb0e8" font-family="Helvetica, Arial, sans-serif">Diffusion-transformer image generation and editing on consumer hardware</text>
+    <text x="800" y="2190" font-size="72" fill="#fff6d6">Lewis James Seals Jr</text>
+    <text x="800" y="2275" font-size="72" fill="#fff6d6">Laila Star Seals</text>
+    <text x="800" y="2430" font-size="44" letter-spacing="10" fill="#f5b700" font-family="Helvetica, Arial, sans-serif">LEWIS SEALS PUBLISHING L3C</text>
+  </g>
+</svg>
