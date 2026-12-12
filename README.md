@@ -10,18 +10,18 @@
 
 ## Contents
 
-| Part | Title | Status |
-|------|-------|--------|
-| I | The Target Architecture — What Makes Nano Banana Different (Ch. 1–2) | Drafted: `manuscript/01-part-1-target-architecture.md` |
-| II | The Boy Scouts Harness — A Methodology for Systematic Feature Discovery (Ch. 3–4) | Drafted: `manuscript/02-part-2-boy-scouts-harness.md` |
-| III | CPU Inference Engineering (Ch. 5–6) | Drafted: `manuscript/03-part-3-cpu-inference.md` |
-| IV | Building the Model | Outlined, not yet in repo |
-| V | Feature Search | Outlined, not yet in repo |
-| VI | Benchmarking and Provenance | Outlined, not yet in repo |
-| VII | The Road Ahead | Outlined, not yet in repo |
-| — | Appendices A–C | Outlined, not yet in repo |
+| Part | Title | File |
+|------|-------|------|
+| I | The Target Architecture — What Makes Nano Banana Different (Ch. 1–2) | `manuscript/01-part-1-target-architecture.md` |
+| II | The Boy Scouts Harness — A Methodology for Systematic Feature Discovery (Ch. 3–4) | `manuscript/02-part-2-boy-scouts-harness.md` |
+| III | CPU Inference Engineering (Ch. 5–6) | `manuscript/03-part-3-cpu-inference.md` |
+| IV | Building the Model (Ch. 7–8) | `manuscript/04-part-4-building-the-model.md` |
+| V | Feature Search (Ch. 9–10) | `manuscript/05-part-5-feature-search.md` |
+| VI | Benchmarking and Provenance — The Aetherion Ethos (Ch. 11–12) | `manuscript/06-part-6-benchmarking-provenance.md` |
+| VII | The Road Ahead (Ch. 13–14) | `manuscript/07-part-7-road-ahead.md` |
+| — | Appendices A–C (templates, model catalog, CPU cookbook) | `manuscript/08-appendices.md` |
 
-Add new parts as `manuscript/NN-part-N-title.md`; the build picks them up in filename order.
+The manuscript is complete (14 chapters, 3 appendices). The build picks files up in filename order.
 
 ## Layout
 
