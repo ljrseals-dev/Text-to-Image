@@ -14,6 +14,16 @@ This document defines the hand-off contract between the Text-to-Image research m
 
 Brute Genius is not a model-discovery crawler. Catalog discovery and source verification happen before optimization.
 
+## Independent mathematical verification
+
+Mathematical verification is a separate provenance track from empirical inference benchmarking. The optional `mathematical_verification` object records the verifier, its role, the scope checked, the basis of the check, and any available immutable run/input/result references.
+
+The Text-to-Image project owner has stated that the project's mathematics were verified by Brute Genius (`ljrseals-dev/redesigned-fiesta`). Preserve that attribution. Until a specific verifier version/commit, run reference, and hashed inputs/results are attached, encode the attribution as `status: owner_attested`; do not invent missing identifiers. Upgrade it to `reproducible` only when those artifacts are available.
+
+Brute Genius is an exhaustive combinatorial search and scoring MCP server over a predefined discrete search space. Its enumeration and scoring can verify evaluated combinations and calculations within that declared space; this record must not misrepresent it as a general-purpose theorem prover or claim formal proof unless a separate proof artifact supports that claim. **No changes to the original Brute Genius repository are permitted.** Any future integration must use the owner's isolated self-fork workflow.
+
+A mathematical-verification record does not change `status`, does not create benchmark metrics, and cannot promote a model to `benchmarked`. Only real inference and measured benchmark artifacts can do that.
+
 ## Evidence states
 
 - `catalog_verified`: model card, license, artifact source, task, quantization, and runtime compatibility have been checked. This state is not proof of performance.
